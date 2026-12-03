@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Cassava Symptom Questionnaire{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Cassava Symptom Assessment</h1>
+    <p>Please inspect your cassava plants and answer the questions below as accurately as possible. If you are unsure about a symptom, select <strong>Don't know</strong>.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        {% for symptom in symptoms %}
+            <div style="background-color: #f1f8e9; padding: 1.25rem; border-radius: 6px; margin-bottom: 1.25rem; border: 1px solid #c8e6c9;">
+                <p style="font-weight: 600; margin-bottom: 0.75rem; color: var(--primary-dark);">
+                    {{ forloop.counter }}. {{ symptom.question_text }}
+                </p>
+                
+                <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                    <label style="cursor: pointer;">
+                        <input type="radio" name="{{ symptom.code }}" value="yes" required> Yes
+                    </label>
+                    <label style="cursor: pointer;">
+                        <input type="radio" name="{{ symptom.code }}" value="no"> No
+                    </label>
+                    <label style="cursor: pointer;">
+                        <input type="radio" name="{{ symptom.code }}" value="dont_know"> Don't know
+                    </label>
+                </div>
+            </div>
+        {% endfor %}
+
+        <div style="margin-top: 2rem;">
+            <button type="submit" class="btn">Run Diagnosis</button>
+            <a href="{% url 'home' %}" class="btn btn-secondary" style="margin-left: 1rem;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

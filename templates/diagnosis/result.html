@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Diagnosis Results - Cassava Expert System{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Diagnostic Results & Advisory</h1>
+    
+    <!-- Explanation Facility Box -->
+    <div style="background-color: #e8f5e9; border-left: 4px solid var(--primary-color); padding: 1.25rem; margin-bottom: 2rem; border-radius: 4px;">
+        <h3 style="margin-bottom: 0.5rem; color: var(--primary-dark);">🧠 Expert System Explanation Trail</h3>
+        <p style="margin-bottom: 0; font-size: 0.95rem;">{{ evaluation.explanation }}</p>
+    </div>
+
+    {% if evaluation.status == 'success' %}
+        {% for item in evaluation.diagnoses %}
+            <div style="background-color: #ffffff; border: 1px solid #c8e6c9; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                <h2>{{ item.disease.name }}</h2>
+                <p><strong>Confidence Score:</strong> {{ item.confidence_score }}</p>
+                
+                <p style="margin-top: 1rem;"><strong>Description:</strong><br>{{ item.disease.description }}</p>
+                
+                <div style="background-color: #fff8e1; padding: 1rem; border-radius: 6px; margin: 1rem 0; border-left: 4px solid #f57f17;">
+                    <strong>Recommended Management Advice:</strong>
+                    <p style="white-space: pre-line; margin-top: 0.5rem; margin-bottom: 0;">{{ item.disease.management_advice }}</p>
+                </div>
+
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem;">
+                    <strong>Source:</strong> {{ item.disease.sources }}
+                </p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div style="background-color: #fff3e0; border-left: 4px solid #f57f17; padding: 1.5rem; border-radius: 4px; margin-bottom: 1.5rem;">
+            <h3>Insufficient Evidence</h3>
+            <p>The symptoms you reported did not match any conclusive production rules in our knowledge base with sufficient certainty.</p>
+            <p><strong>Recommendation:</strong> Since symptoms are inconclusive, we strongly recommend consulting your local agricultural extension officer or NARO crop specialist for professional inspection.</p>
+        </div>
+    {% endif %}
+
+    <div style="margin-top: 2rem;">
+        <a href="{% url 'diagnostic_session' %}" class="btn">Start New Diagnosis</a>
+        <a href="{% url 'home' %}" class="btn btn-secondary" style="margin-left: 1rem;">Return Home</a>
+    </div>
+</div>
+{% endblock %}
